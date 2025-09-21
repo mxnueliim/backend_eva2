@@ -1,0 +1,10 @@
+{% extends "inventario/base.html" %}
+{% block title %}Confirmar eliminación{% endblock %}
+{% block content %}
+<h1 class="h5 mb-3">¿Eliminar este registro?</h1>
+<form method="post">
+  {% csrf_token %}
+  <button class="btn btn-danger">Eliminar</button>
+  <a class="btn btn-secondary" href="javascript:history.back()">Cancelar</a>
+</form>
+{% endblock %}

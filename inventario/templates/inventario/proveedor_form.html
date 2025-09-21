@@ -1,0 +1,18 @@
+{% extends "inventario/base.html" %}
+{% block title %}Proveedor{% endblock %}
+{% block content %}
+<h1 class="h4 mb-3">Proveedor</h1>
+<form method="post" novalidate>
+  {% csrf_token %}
+  {{ form.non_field_errors }}
+  {% for f in form %}
+    <div class="mb-2">
+      <label class="form-label">{{ f.label }}</label>
+      {{ f }}
+      {% if f.errors %}<div class="text-danger small">{{ f.errors|striptags }}</div>{% endif %}
+    </div>
+  {% endfor %}
+  <button class="btn btn-primary">Guardar</button>
+  <a class="btn btn-secondary" href="{% url 'inventario:proveedor_list' %}">Volver</a>
+</form>
+{% endblock %}

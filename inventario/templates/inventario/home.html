@@ -1,0 +1,15 @@
+{% extends "inventario/base.html" %}
+{% block title %}Inicio{% endblock %}
+{% block content %}
+  <div class="p-4 bg-white rounded shadow-sm">
+    <h1 class="h3 mb-2">Bienvenido al Inventario</h1>
+    <p class="text-muted mb-3">Usa el menú para navegar.</p>
+    <div class="d-flex gap-2">
+      <a class="btn btn-primary" href="{% url 'inventario:producto_list' %}">Productos</a>
+      <a class="btn btn-outline-primary" href="{% url 'inventario:movimiento_list' %}">Movimientos</a>
+      <a class="btn btn-outline-secondary" href="{% url 'inventario:categoria_list' %}">Categorías</a>
+      <a class="btn btn-outline-secondary" href="{% url 'inventario:proveedor_list' %}">Proveedores</a>
+      <a class="btn btn-outline-secondary" href="{% url 'inventario:bodega_list' %}">Bodegas</a>
+    </div>
+  </div>
+{% endblock %}
